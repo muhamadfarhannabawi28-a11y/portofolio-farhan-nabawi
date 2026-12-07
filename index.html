@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Farhan Nabawi — Full-Stack Web Developer &amp; IT Engineer</title>
+  <meta name="description" content="Portofolio resmi Muhammad Farhan Nabawi — Full-Stack Web Developer, Staff IT, dan Software Engineer dari Tangerang. Membangun aplikasi web skalabel dan solusi digital bisnis." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            void: {
+              950: '#03050B',
+              900: '#070B16',
+              800: '#0D1426',
+              700: '#16203B',
+            },
+            neon: {
+              cyan: '#00F0FF',
+              blue: '#3B82F6',
+              indigo: '#6366F1',
+              emerald: '#10B981',
+            }
+          },
+          animation: {
+            'marquee': 'marquee 26s linear infinite',
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --cursor-x: 50vw;
+      --cursor-y: 50vh;
+    }
+
+    body {
+      background-color: #03050B;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Cursor Aura */
+    .cursor-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        650px circle at var(--cursor-x) var(--cursor-y),
+        rgba(59, 130, 246, 0.09),
+        rgba(0, 240, 255, 0.03) 35%,
+        transparent 70%
+      );
+    }
+
+    /* Architectural Blueprint Grid */
+    .bg-blueprint {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, black 40%, transparent 100%);
+    }
+
+    /* Noise Film Texture Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Premium Bento Glass Card with Mouse Spotlight */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(13, 20, 38, 0.82) 0%, rgba(7, 11, 22, 0.92) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        500px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 240, 255, 0.13),
+        rgba(99, 102, 241, 0.06) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 240, 255, 0.38);
+      box-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.14);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Animated Gradient Border Button */
+    .btn-cyber {
+      position: relative;
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #0891B2 100%);
+      background-size: 200% 200%;
+      transition: all 0.4s ease;
+    }
+    .btn-cyber:hover {
+      background-position: 100% 0%;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Headline Shimmer Gradient */
+    .text-shimmer {
+      background: linear-gradient(90deg, #FFFFFF 0%, #38BDF8 35%, #818CF8 70%, #FFFFFF 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #00F0FF, #3B82F6, #6366F1);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #03050B; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00F0FF; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-400 selection:text-void-950">
+
+  <!-- Film Grain & Cursor Aura & Top Scroll Indicator -->
+  <div class="noise-overlay"></div>
+  <div class="cursor-aura"></div>
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== 1. FLOATING COMMAND DOCK NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 px-4 sm:px-6 pt-4">
+    <div class="max-w-7xl mx-auto rounded-2xl bg-void-900/75 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Avatar + Brand Identity -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 p-[1.5px] shadow-lg shadow-cyan-500/20 shrink-0">
+            <img
+              src="foto-profil.jpg"
+              alt="Muhammad Farhan Nabawi"
+              class="w-full h-full object-cover object-top rounded-[10.5px]"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full bg-void-950 rounded-[10.5px] flex items-center justify-center font-display font-bold text-white tracking-wider group-hover:bg-transparent transition-all duration-300">
+              FN
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-white text-sm sm:text-base tracking-tight block leading-none">
+              Farhan Nabawi
+            </span>
+            <span class="text-[10px] font-mono text-cyan-400 tracking-wider uppercase">
+              Full-Stack &amp; IT Systems
+            </span>
+          </div>
+        </a>
+
+        <!-- Center Navigation Pill -->
+        <nav class="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] px-2 py-1.5 rounded-xl text-xs font-semibold text-slate-300">
+          <a href="#keunggulan" class="px-3.5 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.07] transition-all">Kapabilitas</a>
+          <a href="#proyek" class="px-3.5 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.07] transition-all">Studi Kasus</a>
+          <a href="#estimasi" class="px-3.5 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.07] transition-all">Simulasi Proyek</a>
+          <a href="#rekam-jejak" class="px-3.5 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.07] transition-all">Profil HRD</a>
+        </nav>
+
+        <!-- Dual Action CTAs -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <a href="#kontak"
+             class="text-xs font-semibold text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 px-4 py-2.5 rounded-xl transition-all">
+            <i class="fa-solid fa-user-tie mr-1.5 text-cyan-400"></i>Untuk HRD
+          </a>
+          <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20tertarik%20diskusi%20pembuatan%20website%20/%20sistem%20bisnis."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-cyber inline-flex items-center gap-2 text-xs font-bold text-white px-4 py-2.5 rounded-xl shadow-lg">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Mulai Proyek</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-btn" type="button" aria-label="Menu"
+                class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10">
+          <i id="mobile-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl bg-void-900/95 backdrop-blur-2xl border border-white/10 p-4 space-y-2 shadow-2xl">
+      <a href="#keunggulan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/5">Kapabilitas Utama</a>
+      <a href="#proyek" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/5">Studi Kasus Proyek</a>
+      <a href="#estimasi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/5">Simulasi &amp; Paket Jasa</a>
+      <a href="#rekam-jejak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/5">Kredibilitas HRD</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="#kontak" class="mobile-link text-center text-xs font-bold py-3 rounded-xl bg-white/10 text-white">Portal HRD</a>
+        <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20konsultasi%20pembuatan%20website."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-cyber text-center text-xs font-bold py-3 rounded-xl text-white">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (ARCHITECTURAL COMMAND CENTER) ==================== -->
+  <section id="beranda" class="relative pt-14 pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+    <!-- Background Blueprint & Orbs -->
+    <div class="absolute inset-0 bg-blueprint pointer-events-none"></div>
+    <div class="absolute top-10 left-1/4 w-[520px] h-[520px] bg-blue-600/15 blur-[140px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Availability Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span class="text-xs font-mono text-slate-300">
+              Available: <strong class="text-white">Full-Time IT / Magang</strong> &amp; <strong class="text-cyan-400">Client Projects</strong>
+            </span>
+          </div>
+
+          <!-- Kinetic Display Headline -->
+          <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            Membangun Sistem Web <span class="text-shimmer">Presisi Tinggi</span> untuk Bisnis &amp; Enterprise.
+          </h1>
+
+          <!-- Executive Pitch -->
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+            Saya <strong class="text-white font-semibold">Muhammad Farhan Nabawi</strong> — Software Engineering Student (Semester 7) &amp; Web Developer dari Tangerang. Mengubah kebutuhan bisnis yang kompleks menjadi aplikasi web cepat, database terstruktur, dan antarmuka modern yang menghasilkan konversi.
+          </p>
+
+          <!-- Dual-Track CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20konsultasi%20pembuatan%20website%20atau%20sistem%20untuk%20usaha%20saya."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-cyber inline-flex items-center justify-center gap-3 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl">
+              <i class="fa-solid fa-rocket"></i>
+              <span>Bangun Website / Sistem Anda</span>
+            </a>
+
+            <a href="#kontak"
+               class="inline-flex items-center justify-center gap-3 bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-cyan-400/50 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all">
+              <i class="fa-solid fa-briefcase text-cyan-400"></i>
+              <span>Rekrut Saya (Web Dev / Staff IT)</span>
+            </a>
+          </div>
+
+          <!-- Verified Metrics Strip -->
+          <div class="pt-7 grid grid-cols-3 gap-6 border-t border-white/10 max-w-xl">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">06<span class="text-cyan-400">+</span></p>
+              <p class="text-xs text-slate-400 mt-1">Proyek Web &amp; Sistem Nyata</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">Smt <span class="text-cyan-400">7</span></p>
+              <p class="text-xs text-slate-400 mt-1">S1 Software Engineering</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">100<span class="text-emerald-400">%</span></p>
+              <p class="text-xs text-slate-400 mt-1">Fokus Solusi &amp; Ketepatan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Executive Console (HRD & Client Toggle) -->
+        <div class="lg:col-span-5">
+          <div class="bento-card rounded-3xl p-6 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+            
+            <!-- Console Header -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                <i class="fa-solid fa-terminal text-cyan-400"></i>
+                <span>executive_profile.ts</span>
+              </div>
+            </div>
+
+            <!-- Identity Header with Profile Photo -->
+            <div class="flex items-center gap-4 mb-5">
+              <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 p-[2px] shadow-lg shadow-cyan-500/25 shrink-0">
+                <img
+                  src="foto-profil.jpg"
+                  alt="Foto Profil Muhammad Farhan Nabawi"
+                  class="w-full h-full object-cover object-top rounded-[14px] bg-void-950"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full bg-void-950 rounded-[14px] flex items-center justify-center text-white font-display font-bold text-xl">
+                  MFN
+                </div>
+                <span title="Tersedia" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-void-900"></span>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-white text-lg leading-tight">Muhammad Farhan Nabawi</h2>
+                <p class="text-xs font-mono text-cyan-400 mt-0.5">Sepatan, Kab. Tangerang • Banten</p>
+                <p class="text-[11px] text-slate-400 mt-1">Web Developer • Staff IT • Freelancer</p>
+              </div>
+            </div>
+
+            <!-- Interactive Mode Switcher -->
+            <div class="grid grid-cols-2 bg-void-950 p-1 rounded-xl border border-white/10 text-xs font-bold mb-5">
+              <button type="button" id="mode-hrd" class="py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transition-all">
+                <i class="fa-solid fa-building mr-1.5"></i>Perspektif HRD
+              </button>
+              <button type="button" id="mode-client" class="py-2.5 rounded-lg text-slate-400 hover:text-white transition-all">
+                <i class="fa-solid fa-handshake mr-1.5"></i>Perspektif Klien
+              </button>
+            </div>
+
+            <!-- Panel HRD -->
+            <div id="panel-hrd" class="space-y-3 text-xs font-mono">
+              <div class="p-4 rounded-2xl bg-void-950/90 border border-white/[0.06] space-y-2.5 leading-relaxed">
+                <p><span class="text-indigo-400">const</span> <span class="text-cyan-300">candidate</span> = {</p>
+                <p class="pl-4"><span class="text-slate-400">roles:</span> <span class="text-emerald-300">["Web Dev", "Staff IT", "Intern"]</span>,</p>
+                <p class="pl-4"><span class="text-slate-400">stack:</span> <span class="text-amber-300">["PHP", "Laravel", "MySQL", "JS"]</span>,</p>
+                <p class="pl-4"><span class="text-slate-400">degree:</span> <span class="text-slate-200">"S1 Teknik Informatika (Smt 7)"</span>,</p>
+                <p class="pl-4"><span class="text-slate-400">leader:</span> <span class="text-slate-200">"Ketua KKN &amp; Ketua Pemuda"</span></p>
+                <p>};</p>
+              </div>
+              <div class="flex items-center justify-between pt-1 font-sans text-xs">
+                <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Siap Interview &amp; Live Coding</span>
+                <a href="#kontak" class="text-cyan-400 hover:underline font-bold">Undang Sekarang &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Panel Client -->
+            <div id="panel-client" class="hidden space-y-3 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-void-950/90 border border-white/[0.06] space-y-3 text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-bolt text-cyan-400 mt-1"></i>
+                  <p><strong class="text-white">Website Bisnis &amp; Wisata:</strong> Cepat, responsif di HP, dan langsung terhubung ke WhatsApp.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-database text-indigo-400 mt-1"></i>
+                  <p><strong class="text-white">Sistem Kasir, Stok &amp; Absensi:</strong> Ringan, akurat, tanpa biaya langganan bulanan mahal.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-shield-check text-emerald-400 mt-1"></i>
+                  <p><strong class="text-white">Pendampingan Penuh:</strong> Konsultasi konsep gratis, revisi terarah, &amp; panduan admin.</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-xs">
+                <span class="text-amber-300 font-semibold"><i class="fa-solid fa-clock mr-1"></i> Estimasi: 3 – 14 Hari Kerja</span>
+                <a href="#estimasi" class="text-cyan-400 hover:underline font-bold">Hitung Estimasi &rarr;</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECH STACK MARQUEE BAR ==================== -->
+  <div class="border-y border-white/[0.08] bg-void-900/80 py-5 overflow-hidden relative z-10">
+    <div class="flex whitespace-nowrap animate-marquee gap-12 items-center text-xs sm:text-sm font-mono font-semibold text-slate-400">
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-500 text-lg"></i> HTML5 Semantic</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-css3-alt text-cyan-400 text-lg"></i> Tailwind CSS</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-js text-yellow-400 text-lg"></i> JavaScript ES6+</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-indigo-400 text-lg"></i> PHP 8 &amp; PDO</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-laravel text-rose-500 text-lg"></i> Laravel Framework</span>
+      <span class="flex items-center gap-2.5"><i class="fa-solid fa-database text-emerald-400 text-lg"></i> MySQL Relational DB</span>
+      <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-excel text-green-500 text-lg"></i> Microsoft Excel &amp; Apps Script</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-git-alt text-orange-600 text-lg"></i> Git &amp; GitHub Workflow</span>
+      <!-- Duplicate -->
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-500 text-lg"></i> HTML5 Semantic</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-css3-alt text-cyan-400 text-lg"></i> Tailwind CSS</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-js text-yellow-400 text-lg"></i> JavaScript ES6+</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-indigo-400 text-lg"></i> PHP 8 &amp; PDO</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-laravel text-rose-500 text-lg"></i> Laravel Framework</span>
+      <span class="flex items-center gap-2.5"><i class="fa-solid fa-database text-emerald-400 text-lg"></i> MySQL Relational DB</span>
+      <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-excel text-green-500 text-lg"></i> Microsoft Excel &amp; Apps Script</span>
+      <span class="flex items-center gap-2.5"><i class="fa-brands fa-git-alt text-orange-600 text-lg"></i> Git &amp; GitHub Workflow</span>
+    </div>
+  </div>
+
+  <!-- ==================== 3. BENTO GRID KAPABILITAS ==================== -->
+  <section id="keunggulan" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="max-w-3xl mb-14">
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
+        01 // Engineering &amp; Business Value
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-4 tracking-tight">
+        Mengapa Tim Perusahaan &amp; Pemilik Bisnis Memilih Saya
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Card 1 -->
+      <div class="md:col-span-7 bento-card rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-sitemap"></i>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Arsitektur Sistem &amp; Database Relasional</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Berpengalaman merancang skema basis data MySQL (<em>Master-Detail</em>) dan otomatisasi Google Sheets agar pencatatan transaksi penjualan, stok barang, dan presensi karyawan berjalan konsisten, cepat dicari, serta minim kesalahan input.
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/10 flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+          <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07]">Relasi Master-Detail</span>
+          <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07]">Role-Based Auth</span>
+          <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07]">Export Laporan</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="md:col-span-5 bento-card rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-400 flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Desain Modern &amp; Konversi Tinggi</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Mengutamakan pengalaman pengguna <em>mobile-first</em> dengan Tailwind CSS. Setiap elemen dirancang agar pengunjung betah membaca dan langsung melakukan pemesanan via WhatsApp.
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/10 text-xs font-mono text-indigo-300">
+          Responsive UI • High Speed • Direct WA Funnel
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="md:col-span-5 bento-card rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-laptop-medical"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Kesiapan Staff IT &amp; Operasional</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Terampil mengoperasikan Microsoft Excel untuk pengolahan data, <em>troubleshooting</em> perangkat lunak maupun jaringan dasar, serta dokumentasi sistem yang rapi.
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/10 text-xs font-mono text-emerald-300">
+          IT Support • Excel Analytics • System Maintenance
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="md:col-span-7 bento-card rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Ketelitian Teknik &amp; Kepemimpinan Lapangan</h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Lulusan SMKN 2 Kab. Tangerang (Teknik Pemesinan) yang terbiasa bekerja dengan standar presisi tinggi, dipadukan dengan pengalaman memimpin sebagai <strong>Ketua KKN Desa Sukawali</strong> dan <strong>Ketua Kepemudaan</strong>.
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/10 text-xs font-mono text-amber-300">
+          Disiplin • Komunikatif • Manajemen Tim &amp; Deadline
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. STUDI KASUS PROYEK (INTERACTIVE MODAL + FILTER) ==================== -->
+  <section id="proyek" class="relative z-10 py-24 bg-void-900/60 border-y border-white/[0.08] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
+            02 // Selected Case Studies
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-4 tracking-tight">
+            Karya &amp; Sistem Teruji
+          </h2>
+          <p class="text-slate-400 mt-2 max-w-xl text-sm sm:text-base">
+            Klik <strong>"Detail Arsitektur"</strong> pada setiap proyek untuk melihat masalah yang diselesaikan dan fitur teknisnya.
+          </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="inline-flex flex-wrap gap-1.5 bg-void-950 p-1.5 rounded-2xl border border-white/10">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition-all">
+            Semua Proyek
+          </button>
+          <button type="button" data-filter="system" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">
+            Sistem &amp; Web App
+          </button>
+          <button type="button" data-filter="client" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">
+            Website Klien
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Project 1 -->
+        <article data-category="system" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-blue-900/70 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 px-2.5 py-1 rounded-lg">Relational DB</span>
+                <i class="fa-solid fa-cash-register text-cyan-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Sistem Informasi Penjualan &amp; Stok (Master-Detail)</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Aplikasi manajemen transaksi toko berbasis relasi tabel induk-detail dengan pembaruan stok otomatis dan rekap laporan penjualan harian maupun bulanan.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">PHP</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Laravel</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">MySQL</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('pos')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Arsitektur
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20lihat%20demo%20Sistem%20Informasi%20Penjualan." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Minta Demo &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-category="system" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-emerald-900/60 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-lg">Commercial App</span>
+                <i class="fa-solid fa-location-crosshairs text-emerald-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Aplikasi Absensi Karyawan Digital (GPS Geofencing)</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Sistem presensi berbasis web dengan validasi radius GPS dan penguncian perangkat (anti-titip absen) yang langsung tercatat otomatis ke laporan spreadsheet.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Apps Script</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">GPS API</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('absensi')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Arsitektur
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20tertarik%20dengan%20Aplikasi%20Absensi%20GPS." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Minta Demo &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-category="client" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-amber-900/60 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-lg">Client Website</span>
+                <i class="fa-solid fa-compass text-amber-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Empang Bizarro — Destinasi Wisata &amp; Resto</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Website promosi modern untuk kawasan wisata pemancingan, restoran keluarga, dan mini zoo seluas 8+ hektare di Sepatan, Kabupaten Tangerang.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">HTML5</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">WA Funnel</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('bizarro')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Proyek
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20buat%20website%20bisnis%20seperti%20Empang%20Bizarro." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Pesan Serupa &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-category="system" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-indigo-900/70 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-indigo-400/15 text-indigo-300 border border-indigo-400/30 px-2.5 py-1 rounded-lg">Web App + QRIS</span>
+                <i class="fa-solid fa-qrcode text-indigo-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Buku Tamu Undangan Digital &amp; Checkout QRIS</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Aplikasi pencatatan kehadiran tamu acara dilengkapi pencarian instan, pengelolaan data CRUD, serta modal pembayaran digital QRIS dan tunai dinamis.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">PHP / PDO</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">MySQL</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('bukutamu')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Arsitektur
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20tanya%20aplikasi%20Buku%20Tamu%20Digital." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Minta Demo &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article data-category="client" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-sky-900/70 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-sky-400/15 text-sky-300 border border-sky-400/30 px-2.5 py-1 rounded-lg">Booking System</span>
+                <i class="fa-solid fa-bus text-sky-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Platform Pemesanan Travel &amp; Sewa Bus</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Sistem reservasi perjalanan bus berbasis web yang memudahkan calon penumpang mengecek rute, jadwal keberangkatan, serta konfirmasi pemesanan armada.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">PHP</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">MySQL</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">JavaScript</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('travel')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Proyek
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20buat%20website%20booking%20travel." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Pesan Serupa &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article data-category="client" class="project-card bento-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-rose-900/60 via-void-800 to-void-950 p-6 flex flex-col justify-between border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono bg-rose-400/15 text-rose-300 border border-rose-400/30 px-2.5 py-1 rounded-lg">UMKM Katalog</span>
+                <i class="fa-solid fa-store text-rose-400 text-lg"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Katalog Digital UMKM (Zalfa Sport &amp; Cha Solo)</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Website katalog toko perlengkapan olahraga dan gerai kuliner lengkap dengan navigasi Google Maps interaktif, menu mobile, dan tombol order WhatsApp.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">HTML5</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+                <span class="text-[11px] font-mono bg-white/5 text-slate-300 px-2.5 py-1 rounded-md">Maps API</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+            <button type="button" onclick="openModal('umkm')" class="text-slate-300 hover:text-cyan-400 transition-colors">
+              <i class="fa-solid fa-circle-info mr-1"></i> Detail Proyek
+            </button>
+            <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20buat%20website%20katalog%20UMKM." target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+              Pesan Serupa &rarr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE PROJECT ESTIMATOR (UNTUK KLIEN) ==================== -->
+  <section id="estimasi" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
+        03 // Interactive Solution Builder
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-4 tracking-tight">
+        Rancang Kebutuhan Website atau Sistem Anda
+      </h2>
+      <p class="text-slate-400 mt-3 text-base">
+        Pilih jenis solusi dan fitur yang Anda butuhkan—sistem akan langsung menyiapkan ringkasan konsultasi ke WhatsApp saya.
+      </p>
+    </div>
+
+    <div class="bento-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Options -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-cyan-400 mb-3">1. Pilih Jenis Proyek</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="project-type-group">
+            <button type="button" data-type="Landing Page / Profil Bisnis" data-days="3 - 5 Hari Kerja"
+                    class="type-option p-4 rounded-2xl border border-cyan-400 bg-cyan-400/10 text-left transition-all">
+              <i class="fa-solid fa-globe text-cyan-400 text-lg mb-2"></i>
+              <p class="font-bold text-white text-sm">Landing Page</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Profil usaha, wisata, UMKM</p>
+            </button>
+            <button type="button" data-type="Sistem Informasi / Kasir & Stok" data-days="7 - 14 Hari Kerja"
+                    class="type-option p-4 rounded-2xl border border-white/10 bg-void-950/60 hover:border-white/30 text-left transition-all">
+              <i class="fa-solid fa-database text-indigo-400 text-lg mb-2"></i>
+              <p class="font-bold text-white text-sm">Sistem Web Custom</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Kasir, stok, reservasi, CRUD</p>
+            </button>
+            <button type="button" data-type="Aplikasi Absensi Karyawan GPS" data-days="2 - 4 Hari Kerja"
+                    class="type-option p-4 rounded-2xl border border-white/10 bg-void-950/60 hover:border-white/30 text-left transition-all">
+              <i class="fa-solid fa-fingerprint text-emerald-400 text-lg mb-2"></i>
+              <p class="font-bold text-white text-sm">Absensi Digital GPS</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Anti-titip absen + rekap</p>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-cyan-400 mb-3">2. Fitur Tambahan (Opsional)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-void-950/70 border border-white/10 cursor-pointer hover:border-cyan-400/40">
+              <input type="checkbox" value="Integrasi WhatsApp & Google Maps" checked class="feature-check accent-cyan-400 w-4 h-4">
+              <span class="text-xs sm:text-sm text-slate-200">Integrasi WhatsApp &amp; Maps</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-void-950/70 border border-white/10 cursor-pointer hover:border-cyan-400/40">
+              <input type="checkbox" value="Dashboard Admin & Login" class="feature-check accent-cyan-400 w-4 h-4">
+              <span class="text-xs sm:text-sm text-slate-200">Dashboard Admin &amp; Login</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-void-950/70 border border-white/10 cursor-pointer hover:border-cyan-400/40">
+              <input type="checkbox" value="Export Laporan Excel / PDF" class="feature-check accent-cyan-400 w-4 h-4">
+              <span class="text-xs sm:text-sm text-slate-200">Export Laporan Excel / PDF</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-void-950/70 border border-white/10 cursor-pointer hover:border-cyan-400/40">
+              <input type="checkbox" value="Bantuan Upload Online & Domain" class="feature-check accent-cyan-400 w-4 h-4">
+              <span class="text-xs sm:text-sm text-slate-200">Bantuan Deploy Online &amp; Domain</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Live Summary Box -->
+      <div class="lg:col-span-5 bg-void-950/90 border border-cyan-400/30 rounded-2xl p-6 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <span class="text-xs font-mono text-cyan-400 uppercase">Ringkasan Spesifikasi</span>
+          <span class="text-xs font-mono bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-md">Konsultasi Gratis</span>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div>
+            <p class="text-xs text-slate-400">Jenis Solusi:</p>
+            <p id="summary-type" class="font-bold text-white text-base mt-0.5">Landing Page / Profil Bisnis</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Estimasi Waktu Pengerjaan:</p>
+            <p id="summary-days" class="font-mono text-cyan-300 font-semibold mt-0.5">3 - 5 Hari Kerja</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Fitur Terpilih:</p>
+            <p id="summary-features" class="text-xs text-slate-300 mt-1 leading-relaxed">Integrasi WhatsApp &amp; Google Maps</p>
+          </div>
+        </div>
+
+        <a id="estimator-wa-btn"
+           href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20tertarik%20membuat%20Landing%20Page%20/%20Profil%20Bisnis%20dengan%20fitur:%20Integrasi%20WhatsApp%20%26%20Google%20Maps."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-cyber w-full inline-flex items-center justify-center gap-2.5 text-white font-bold text-sm py-4 rounded-xl shadow-lg">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Kirim Spesifikasi ke WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. REKAM JEJAK PENDIDIKAN & KEPEMIMPINAN (PORTAL HRD) ==================== -->
+  <section id="rekam-jejak" class="relative z-10 py-24 bg-void-900/60 border-y border-white/[0.08] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Education & Target Positions -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-1.5 rounded-full">
+            04 // Recruiter Dossier
+          </span>
+          <h2 class="font-display text-3xl font-bold text-white tracking-tight">
+            Latar Belakang Pendidikan &amp; Kualifikasi
+          </h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Kombinasi pendidikan vokasi teknik dan sarjana rekayasa perangkat lunak membentuk pola pikir analitis, cekatan, dan siap beradaptasi di lingkungan kerja profesional.
+          </p>
+
+          <div class="space-y-4">
+            <div class="bento-card rounded-2xl p-5 border-l-4 border-l-cyan-400">
+              <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                <span>2023 – Sekarang</span>
+                <span>Semester 7</span>
+              </div>
+              <h3 class="font-bold text-white text-base">Global Institute</h3>
+              <p class="text-xs text-slate-300 mt-0.5">S1 Teknik Informatika — Konsentrasi Software Engineering</p>
+            </div>
+
+            <div class="bento-card rounded-2xl p-5 border-l-4 border-l-slate-500">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+                <span>2020 – 2023</span>
+                <span>Lulus</span>
+              </div>
+              <h3 class="font-bold text-white text-base">SMKN 2 Kabupaten Tangerang</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Jurusan Teknik Pemesinan</p>
+            </div>
+          </div>
+
+          <div class="bento-card rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-400 uppercase mb-3">Kesiapan Posisi Kerja:</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold">Web Developer</span>
+              <span class="px-3 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold">Staff IT / IT Support</span>
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">Magang IT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Leadership Timeline -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1.5 rounded-full">
+            Leadership &amp; Organizational Track Record
+          </span>
+          <h2 class="font-display text-3xl font-bold text-white tracking-tight">
+            Pengalaman Kepemimpinan &amp; Organisasi
+          </h2>
+
+          <div class="space-y-4">
+            <div class="bento-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-white text-base">Ketua Kelompok KKN — Desa Sukawali</h3>
+                <span class="text-xs font-mono bg-cyan-400/15 text-cyan-300 px-3 py-1 rounded-full">31 Agu – 20 Sep 2026</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Memimpin koordinasi anggota tim lintas divisi, menyusun program kerja pengabdian masyarakat, serta menjadi penghubung komunikasi resmi dengan perangkat Desa Sukawali.
+              </p>
+            </div>
+
+            <div class="bento-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-white text-base">Ketua Kepemudaan — Kampung Baru, Sepatan</h3>
+                <span class="text-xs font-mono bg-emerald-400/15 text-emerald-300 px-3 py-1 rounded-full">2024 – Sekarang</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Menginisiasi dan mengoordinasikan kepanitiaan acara lingkungan berskala besar seperti perayaan HUT RI 17 Agustus, Peringatan Hari Besar Islam (PHBI), serta kegiatan sosial pemuda.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bento-card rounded-2xl p-5">
+                <span class="text-[11px] font-mono text-slate-400">2024 – Sekarang</span>
+                <h4 class="font-bold text-white text-sm mt-1">UKM Badminton — Global Institute</h4>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Anggota aktif dalam latihan rutin, koordinasi internal, dan kegiatan olahraga mahasiswa.
+                </p>
+              </div>
+              <div class="bento-card rounded-2xl p-5">
+                <span class="text-[11px] font-mono text-slate-400">2022 – 2023</span>
+                <h4 class="font-bold text-white text-sm mt-1">PKS — SMKN 2 Kab. Tangerang</h4>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Divisi Pembinaan Fisik; melatih kedisiplinan, ketahanan fisik, dan ketertiban lingkungan sekolah.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CLOSING EXECUTIVE CTA ==================== -->
+  <section id="kontak" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+    <div class="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-void-800 via-void-900 to-void-950 border border-white/15 p-8 sm:p-14 shadow-[0_30px_100px_rgba(0,0,0,0.85)]">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/20 blur-[110px] rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-600/20 blur-[110px] rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-400/10 border border-cyan-400/25 px-3.5 py-1.5 rounded-full">
+            05 // Ready to Collaborate
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+            Mari Bangun Solusi Digital atau Perkuat Tim IT Anda.
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Tersedia untuk proses rekrutmen <strong>Web Developer / Staff IT / Magang IT</strong> (area Tangerang, Jakarta, maupun <em>hybrid/remote</em>) serta terbuka untuk kolaborasi pembuatan website dan sistem bisnis.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-5 text-xs sm:text-sm font-mono text-slate-300">
+            <span><i class="fa-solid fa-envelope text-cyan-400 mr-2"></i>nabawifarhan646@gmail.com</span>
+            <span><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i>0881-1205-935</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <a href="https://wa.me/628811205935?text=Halo%20Muhammad%20Farhan%20Nabawi,%20kami%20dari%20tim%20HRD%20ingin%20mengundang%20Anda%20untuk%20tahap%20interview."
+             target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between bg-white hover:bg-slate-100 text-void-950 font-extrabold px-6 py-4 rounded-2xl shadow-xl transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div>
+                <span class="block text-sm">Undang Interview (HRD)</span>
+                <span class="block text-[11px] font-medium text-slate-600">Respons cepat via WhatsApp</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+
+          <a href="https://wa.me/628811205935?text=Halo%20Farhan,%20saya%20ingin%20konsultasi%20pembuatan%20website%20atau%20sistem%20untuk%20bisnis%20saya."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-cyber group flex items-center justify-between text-white font-extrabold px-6 py-4 rounded-2xl shadow-xl">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+              </div>
+              <div>
+                <span class="block text-sm">Konsultasi Jasa Website (Klien)</span>
+                <span class="block text-[11px] font-medium text-blue-100">Gratis diskusi alur &amp; estimasi</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+
+          <a href="mailto:nabawifarhan646@gmail.com?subject=Peluang%20Karir%20/%20Proyek%20Web%20-%20Muhammad%20Farhan%20Nabawi"
+             class="flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm py-3.5 rounded-2xl transition-all">
+            <i class="fa-solid fa-paper-plane text-cyan-400"></i>
+            <span>Kirim Email Resmi</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-void-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>&copy; 2026 <strong class="text-white">Muhammad Farhan Nabawi</strong> — Sepatan, Kabupaten Tangerang, Banten.</p>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="https://www.linkedin.com/in/farhan-nabawi-071652281" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+          <i class="fa-brands fa-linkedin mr-1"></i>LinkedIn
+        </a>
+        <a href="https://github.com/muhamadfarhannabawi28-a11y" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          <i class="fa-brands fa-github mr-1"></i>GitHub
+        </a>
+        <a href="https://wa.me/628811205935" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
+          <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT ARCHITECTURE MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-void-900 border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
+      <button type="button" onclick="closeModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modal-badge" class="text-[11px] font-mono bg-cyan-400/15 text-cyan-300 px-3 py-1 rounded-full">System Architecture</span>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-white">Judul Proyek</h3>
+      <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+        <p><strong class="text-white">Tantangan Bisnis:</strong> <span id="modal-problem"></span></p>
+        <p><strong class="text-white">Solusi Teknis:</strong> <span id="modal-solution"></span></p>
+        <p><strong class="text-white">Dampak &amp; Fitur Utama:</strong> <span id="modal-impact"></span></p>
+      </div>
+      <div class="pt-4 border-t border-white/10 flex justify-end gap-3">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300">Tutup</button>
+        <a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyber px-5 py-2.5 rounded-xl text-xs font-bold text-white">
+          <i class="fa-brands fa-whatsapp mr-1.5"></i>Diskusi Proyek Ini
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Global Cursor Aura & Card Spotlight Coordinates
+    document.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+
+      document.querySelectorAll('.bento-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 2. Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+    });
+
+    // 3. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileIcon = document.getElementById('mobile-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileIcon.className = hidden ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // 4. Hero Perspective Switcher (HRD vs Client)
+    const modeHrd = document.getElementById('mode-hrd');
+    const modeClient = document.getElementById('mode-client');
+    const panelHrd = document.getElementById('panel-hrd');
+    const panelClient = document.getElementById('panel-client');
+
+    modeHrd.addEventListener('click', () => {
+      modeHrd.className = 'py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transition-all';
+      modeClient.className = 'py-2.5 rounded-lg text-slate-400 hover:text-white transition-all';
+      panelHrd.classList.remove('hidden');
+      panelClient.classList.add('hidden');
+    });
+
+    modeClient.addEventListener('click', () => {
+      modeClient.className = 'py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transition-all';
+      modeHrd.className = 'py-2.5 rounded-lg text-slate-400 hover:text-white transition-all';
+      panelClient.classList.remove('hidden');
+      panelHrd.classList.add('hidden');
+    });
+
+    // 5. Project Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('bg-blue-600', 'text-white');
+        btn.classList.remove('text-slate-400');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 6. Interactive Solution Estimator
+    let selectedType = 'Landing Page / Profil Bisnis';
+    let selectedDays = '3 - 5 Hari Kerja';
+
+    const typeButtons = document.querySelectorAll('.type-option');
+    const featureChecks = document.querySelectorAll('.feature-check');
+    const summaryType = document.getElementById('summary-type');
+    const summaryDays = document.getElementById('summary-days');
+    const summaryFeatures = document.getElementById('summary-features');
+    const estimatorWaBtn = document.getElementById('estimator-wa-btn');
+
+    function updateEstimator() {
+      const checked = Array.from(featureChecks)
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+
+      const featureText = checked.length > 0 ? checked.join(', ') : 'Paket Standar';
+      summaryType.textContent = selectedType;
+      summaryDays.textContent = selectedDays;
+      summaryFeatures.textContent = featureText;
+
+      const msg = `Halo Farhan, saya tertarik membuat *${selectedType}* (estimasi ${selectedDays}) dengan fitur: ${featureText}. Boleh diskusi lebih lanjut?`;
+      estimatorWaBtn.href = `https://wa.me/628811205935?text=${encodeURIComponent(msg)}`;
+    }
+
+    typeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        typeButtons.forEach(b => {
+          b.classList.remove('border-cyan-400', 'bg-cyan-400/10');
+          b.classList.add('border-white/10', 'bg-void-950/60');
+        });
+        btn.classList.add('border-cyan-400', 'bg-cyan-400/10');
+        btn.classList.remove('border-white/10', 'bg-void-950/60');
+
+        selectedType = btn.getAttribute('data-type');
+        selectedDays = btn.getAttribute('data-days');
+        updateEstimator();
+      });
+    });
+
+    featureChecks.forEach(cb => cb.addEventListener('change', updateEstimator));
+
+    // 7. Project Case Study Modal
+    const modalData = {
+      pos: {
+        badge: 'Relational Database • PHP & MySQL',
+        title: 'Sistem Informasi Penjualan & Stok (Master-Detail)',
+        problem: 'Pencatatan penjualan manual sering memicu selisih stok barang dan menyulitkan rekap omzet per transaksi.',
+        solution: 'Membangun struktur database relasional induk-detail transaksi menggunakan PHP/Laravel dan MySQL dengan validasi stok real-time.',
+        impact: 'Setiap item yang terjual otomatis memotong stok gudang dan menghasilkan laporan penjualan yang akurat.'
+      },
+      absensi: {
+        badge: 'Commercial Web App • Apps Script & GPS',
+        title: 'Aplikasi Absensi Karyawan Digital (GPS Geofencing)',
+        problem: 'Mesin absensi fisik membutuhkan biaya pengadaan tinggi, sementara absensi manual rentan manipulasi lokasi dan titip absen.',
+        solution: 'Mengembangkan aplikasi web ringan berbasis Geolocation API dengan radius jarak kantor dan penguncian perangkat (device lock).',
+        impact: 'Data jam masuk, pulang, dan koordinat karyawan langsung tersimpan rapi di Google Sheets tanpa biaya server bulanan.'
+      },
+      bizarro: {
+        badge: 'Client Project • HTML5 & Tailwind CSS',
+        title: 'Empang Bizarro — Website Destinasi Wisata & Resto',
+        problem: 'Pengunjung membutuhkan informasi lengkap mengenai wahana pemancingan, mini zoo, dan paket kuliner keluarga sebelum berkunjung.',
+        solution: 'Merancang landing page responsif berkecepatan tinggi dengan galeri visual terstruktur dan tombol reservasi saung langsung ke WhatsApp.',
+        impact: 'Meningkatkan kredibilitas destinasi wisata di pencarian digital dan mempercepat konversi reservasi pengunjung.'
+      },
+      bukutamu: {
+        badge: 'Event System • PHP/PDO & QRIS',
+        title: 'Buku Tamu Undangan Digital & Checkout QRIS',
+        problem: 'Antrean tamu pada acara sering menumpuk karena pencatatan manual dan pengecekan data yang lambat.',
+        solution: 'Membangun aplikasi web berbasis PHP/PDO dan MySQL dengan pencarian nama instan, pengelolaan CRUD, serta modal pembayaran QRIS/tunai.',
+        impact: 'Proses registrasi tamu berlangsung dalam hitungan detik dengan rekap data yang rapi.'
+      },
+      travel: {
+        badge: 'Client Project • Web Reservation',
+        title: 'Platform Pemesanan Travel & Sewa Bus',
+        problem: 'Calon penumpang kesulitan mengecek ketersediaan jadwal rute dan kapasitas armada bus secara mandiri.',
+        solution: 'Mengembangkan sistem pemesanan berbasis web dengan pemilihan jadwal rute, tipe armada, dan alur konfirmasi pemesanan.',
+        impact: 'Mempermudah admin travel mengelola daftar penumpang dan mempercepat proses booking pelanggan.'
+      },
+      umkm: {
+        badge: 'UMKM Digitalization • Frontend & Maps',
+        title: 'Katalog Digital UMKM (Zalfa Sport & Cha Solo)',
+        problem: 'Produk toko lokal dan gerai minuman belum memiliki katalog online yang mudah dibagikan melalui WhatsApp dan media sosial.',
+        solution: 'Membuat website katalog responsif lengkap dengan integrasi peta lokasi Google Maps dan tombol pesan cepat per produk.',
+        impact: 'Pelanggan dapat langsung melihat daftar produk, lokasi gerai, dan melakukan pemesanan dalam satu klik.'
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+    function openModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-problem').textContent = data.problem;
+      document.getElementById('modal-solution').textContent = data.solution;
+      document.getElementById('modal-impact').textContent = data.impact;
+      document.getElementById('modal-wa').href = `https://wa.me/628811205935?text=${encodeURIComponent('Halo Farhan, saya ingin diskusi mengenai proyek: ' + data.title)}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 8. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
